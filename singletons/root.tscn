@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bulyg8j1hu5yx" path="res://singletons/root.gd" id="1_35uby"]
 [ext_resource type="PackedScene" uid="uid://duncpsbmdlla6" path="res://singletons/dream_loader.tscn" id="1_fgyl8"]
 [ext_resource type="Texture2D" uid="uid://cl73sl3ujyotn" path="res://addons/ursc/canvas_item/bayer_filters/bayer16.png" id="2_ucuid"]
+[ext_resource type="PackedScene" uid="uid://dubta4gwupttf" path="res://menus/main_menu_scene.tscn" id="4_pgfeo"]
 [ext_resource type="PackedScene" uid="uid://ixnc2efdy1v4" path="res://singletons/menu.tscn" id="5_35uby"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_35uby"]
@@ -32,8 +33,9 @@ handle_input_locally = false
 size = Vector2i(320, 180)
 render_target_update_mode = 4
 
+[node name="MainMenu" parent="SubViewportContainer/SubViewport" unique_id=1665884135 instance=ExtResource("4_pgfeo")]
+
 [node name="DreamLoader" parent="SubViewportContainer/SubViewport" unique_id=1098553390 instance=ExtResource("1_fgyl8")]
 process_mode = 1
 
 [node name="Menu" parent="SubViewportContainer/SubViewport" unique_id=2004745067 instance=ExtResource("5_35uby")]
-visible = false

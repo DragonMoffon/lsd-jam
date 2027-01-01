@@ -20,4 +20,5 @@ shape = SubResource("CapsuleShape3D_sweqy")
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, 0, 0.8000002, 0)
 
 [node name="Cursor" type="Sprite2D" parent="." unique_id=1993549827]
+visible = false
 texture = ExtResource("2_i3pqv")

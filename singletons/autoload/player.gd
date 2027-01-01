@@ -10,5 +10,15 @@ class_name PlayerAutoload extends Node
 ## When there is a menu on screen the cursor acts like the normal mouse.
 ## I don't know how to do all three of these jobs properly.
 
+enum GameState {MENU, PAUSED, WALKING, FOCUSED}
+
 var player_body: PlayerBody
 var cursor: Sprite2D
+var state: GameState = GameState.MENU
+
+func _input(event: InputEvent) -> void:
+	if state == GameState.MENU or state == GameState.PAUSED:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		if event is InputEventMouseMotion:
+			print(event.position)
+			cursor.position = 0.25 * event.position - Vector2(160, 90)

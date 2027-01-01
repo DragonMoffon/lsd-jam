@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4utmahma6gaa" path="res://singletons/menu.gd" id="1_h3lrb"]
 [ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://assets/images/cursor.png" id="2_llsjr"]
 [ext_resource type="Texture2D" uid="uid://bjd5tklnb5mi6" path="res://assets/images/MenuButton.png" id="3_efgme"]
+[ext_resource type="Script" uid="uid://bxwr7jjr6ymao" path="res://menus/cursor.gd" id="3_npoke"]
 
 [node name="Menu" type="Control" unique_id=1327279003]
 custom_minimum_size = Vector2(320, 180)
@@ -33,9 +34,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.19607843)
 
-[node name="Cursor" type="Sprite2D" parent="." unique_id=239703894]
-texture = ExtResource("2_llsjr")
-
 [node name="Play" type="Sprite2D" parent="." unique_id=258336917]
 position = Vector2(-100, -66)
 texture = ExtResource("3_efgme")
@@ -55,5 +53,9 @@ texture = ExtResource("3_efgme")
 [node name="Quit" type="Sprite2D" parent="." unique_id=95997788]
 position = Vector2(-100, 66)
 texture = ExtResource("3_efgme")
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=239703894]
+texture = ExtResource("2_llsjr")
+script = ExtResource("3_npoke")
 
 [node name="GuiCamera" type="Camera2D" parent="." unique_id=203732776]

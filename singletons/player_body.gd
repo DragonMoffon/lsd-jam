@@ -179,4 +179,3 @@ func _input(event: InputEvent):
 		_input_focus(event)
 	else:
 		_input_move(event)
-		

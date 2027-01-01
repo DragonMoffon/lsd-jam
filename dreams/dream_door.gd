@@ -5,7 +5,7 @@ extends Area3D
 @export var link: DreamLink
 @export var is_touchable: bool = true
 @export var is_interactable: bool = true
-@export var weight_modifiers: WeightModifiers = preload("res://dreams/default_dream_weight_modifiers.tres")
+@export var weight_modifiers: WeightModifiers = preload(WeightGen.WEIGHT_MODIFIERS_DEFAULT_LOCATION)
 
 signal navigate_dream(link: DreamLink)
 

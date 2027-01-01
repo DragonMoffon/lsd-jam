@@ -9,4 +9,4 @@ extends Resource
 @export_range(-89, 89) var pitch: float = 0.0
 @export_range(-180, 180) var yaw: float = 0.0
 
-@export var weight_modifiers: WeightModifiers = preload("res://dreams/default_dream_weight_modifiers.tres")
+@export var weight_modifiers: WeightModifiers = preload(WeightGen.WEIGHT_MODIFIERS_DEFAULT_LOCATION)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpxl6sd1264p0"]
 
-[ext_resource type="Script" uid="uid://cfjjgmc8af3kj" path="res://player/player.gd" id="1_rkbax"]
-[ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://player/cursor.png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://cfjjgmc8af3kj" path="res://singletons/player_body.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://assets/images/cursor.png" id="2_i3pqv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sweqy"]
 
@@ -18,8 +18,6 @@ shape = SubResource("CapsuleShape3D_sweqy")
 
 [node name="ViewCamera" type="Camera3D" parent="." unique_id=1573756479]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, 0, 0.8000002, 0)
-
-[node name="GuiCamera" type="Camera2D" parent="." unique_id=444716343]
 
 [node name="Cursor" type="Sprite2D" parent="." unique_id=1993549827]
 texture = ExtResource("2_i3pqv")

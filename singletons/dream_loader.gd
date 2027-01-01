@@ -1,6 +1,5 @@
 extends Node
 
-@export var player: Player
 @export var fader: ColorRect
 @export_range(0.0, 10.0) var fade_time: float = 0.5
 var current_dream: Node3D
@@ -53,7 +52,7 @@ func load_dream(link: DreamLink, skip_fade_in: bool = false) -> void:
 	DataManager.save.last_link = link
 	
 	# Place Player
-	player.spawn(link.location, link.pitch, link.yaw)
+	Player.player_body.spawn(link.location, link.pitch, link.yaw)
 	# Unpause the phyiscs engine to actually move the player before we spawn the new scene in
 	set_physics_process(true)
 	

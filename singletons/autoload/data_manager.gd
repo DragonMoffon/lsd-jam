@@ -26,33 +26,6 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		save_state()
 
-func save_state():
-	_save_settings()
-	if save != null:
-		write_save(save)
-
-func _load_settings():
-	if settings != null:
-		settings.changed.disconnect(_save_settings)
-	
-	if settings_override != null:
-		settings = settings_override
-	elif ResourceLoader.exists(SETTINGS_PATH, "Settings"):
-		settings = ResourceLoader.load(SETTINGS_PATH)
-	else:
-		settings = Settings.new()
-		_save_settings()
-	
-	settings.changed.connect(_save_settings)
-	settings_loaded.emit()
-
-func _save_settings():
-	 # If we are duplicating the settings then we don't want to actually change what is on disk
-	if duplicate_settings:
-		return
-	var save_path = SETTINGS_PATH if settings_override == null else settings.resource_path
-	ResourceSaver.save(settings, save_path)
-
 func update_weights(...modifiers: Array):
 	if save == null:
 		push_warning("No save loaded no weights were updated")
@@ -61,6 +34,33 @@ func update_weights(...modifiers: Array):
 		if modifier.has_method("update_weights"):
 			modifier.update_weights(save)
 	weights_changed.emit()
+
+func save_state():
+	_write_settings()
+	if save != null:
+		write_save(save)
+
+func _load_settings():
+	if settings != null:
+		settings.changed.disconnect(_write_settings)
+	
+	if settings_override != null:
+		settings = settings_override
+	elif ResourceLoader.exists(SETTINGS_PATH, "Settings"):
+		settings = ResourceLoader.load(SETTINGS_PATH)
+	else:
+		settings = Settings.new()
+		_write_settings()
+	
+	settings.changed.connect(_write_settings)
+	settings_loaded.emit()
+
+func _write_settings():
+	 # If we are duplicating the settings then we don't want to actually change what is on disk
+	if duplicate_settings:
+		return
+	var save_path = SETTINGS_PATH if settings_override == null else settings.resource_path
+	ResourceSaver.save(settings, save_path)
 
 func load_save(save_data: SaveData) -> bool:
 	if settings == null:

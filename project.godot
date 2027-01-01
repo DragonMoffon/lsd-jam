@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LSD Jam"
-config/version="0.0.dev.02.01.2027"
+config/version="0.02.01.2027"
 run/main_scene="uid://bao3xr4rujd7a"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="DigitalDragons/LSD"
@@ -24,6 +24,7 @@ buses/default_bus_layout=""
 [autoload]
 
 DataManager="*uid://8k70ut3xttv4"
+Player="*uid://cs3x6cw2oojlr"
 
 [display]
 

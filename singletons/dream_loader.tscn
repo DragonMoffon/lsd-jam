@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://duncpsbmdlla6"]
 
 [ext_resource type="Script" uid="uid://c4avuwul8c8cc" path="res://singletons/dream_loader.gd" id="1_0me42"]
+[ext_resource type="PackedScene" uid="uid://dpxl6sd1264p0" path="res://singletons/player_body.tscn" id="2_mkjn1"]
 
 [node name="DreamLoader" type="Node3D" unique_id=1937129038 node_paths=PackedStringArray("fader") groups=["dream_navigation"]]
 script = ExtResource("1_0me42")
@@ -18,3 +19,5 @@ offset_bottom = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
+
+[node name="PlayerBody" parent="." unique_id=221209981 instance=ExtResource("2_mkjn1")]

@@ -8,7 +8,7 @@ font_size = 86
 outline_size = 14
 outline_color = Color(0.7058824, 0.101960786, 0.101960786, 1)
 
-[node name="MainMenuGui" type="Control" unique_id=643001197]
+[node name="ScreenCanvas" type="Control" unique_id=643001197]
 custom_minimum_size = Vector2(720, 480)
 custom_maximum_size = Vector2(720, 480)
 layout_mode = 3

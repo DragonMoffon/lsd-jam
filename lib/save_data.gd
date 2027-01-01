@@ -4,4 +4,4 @@ class_name SaveData extends WeightData
 @export var last_link: DreamLink
 
 @export_category("Player")
-@export var collected_fragments: Dictionary[String, DreamFragment]
+@export var collected_fragments: Dictionary[String, DreamKey]

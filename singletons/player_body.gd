@@ -1,4 +1,4 @@
-class_name Player
+class_name PlayerBody
 extends CharacterBody3D
 
 
@@ -7,6 +7,7 @@ extends CharacterBody3D
 @export var collider: CapsuleShape3D
 @export_range(0.0, 180.0) var focus_yaw_range: float = 15.0
 @export_range(0.0, 90.0) var focus_pitch_range: float = 15.0
+@export_range(1.0, 100.0) var player_interact_range: float = 20.0
 
 const FOV_MOVE := 75.0 # Field of view when moving around normally
 const FOV_FOCUS := 60.0 # Field of view when focusing/looking around
@@ -21,19 +22,20 @@ const TRANSITION_LENGTH := 0.25 # Number of seconds it should take to go from mo
 const TIMESCALE_DELTA := abs(FOCUS_TIMESCALE - BASE_TIMESCALE) / TRANSITION_LENGTH
 const FOV_DELTA := abs(FOV_FOCUS - FOV_MOVE) / TRANSITION_LENGTH
 const BOB_FREQ := 1.4
+const INTERACT_TEST_RANGE := 100.0
 
 var sprint_time := 0.0 # Time tracker using SPRINT_BUFFER to decide if should sprint
 var is_foward_sprinting := false # Is the player sprinting because they double tapped forward?
 var bob_time := 0.0
 var look_direction := Vector2(0.0, 0.0) # What are the angles the player's camera should use
-var focus_look_time := 0.0 # When should the player camera start moving to look
-var focus_target := Vector2(0.0, 0.0) # What location should the player focus on
 var is_on_ground_or_slope := true
+
+func _ready():
+	Player.player_body = self 
 
 func spawn(new_location: Vector3, new_pitch: float = 0.0, new_yaw: float = 0.0):
 	cursor.position = Vector2(0.0, 0.0)
 	sprint_time = Time.get_ticks_msec()
-	focus_look_time = sprint_time
 	
 	position = new_location
 	look_direction = Vector2(new_pitch, new_yaw) # TODO: handle player being rotated
@@ -41,7 +43,7 @@ func spawn(new_location: Vector3, new_pitch: float = 0.0, new_yaw: float = 0.0):
 	camera.rotation_degrees.y = look_direction.y
 	camera.rotation_degrees.z = 0.0
 	
-	# TODO: set player scale based on savedata and player's move speed
+	# TODO: set player scale based on savedata and update player's move speed
 	# camera.position.y = 0.8 * new_scale
 	# collider.height = 2 * new_scale
 	# collider.radius = 0.5 * new_scale
@@ -77,45 +79,28 @@ func _process_move(delta: float):
 		velocity.x = 0.0
 		velocity.z = 0.0
 	
-func _focus_look_towards(true_delta: float):	
+func _focus_look_towards():	
 	var resolution : Vector2 = get_viewport().size / 2.0
 	var mouse_offset : Vector2 = cursor.position / resolution
 	camera.rotation_degrees.x = look_direction.x - clampf(mouse_offset.y, -1.0, 1.0) * focus_pitch_range
 	camera.rotation_degrees.y = look_direction.y - clampf(mouse_offset.x, -1.0, 1.0) * focus_yaw_range
-	
-	return
-	var target: Vector2 = focus_target
-	# Find rotation needed to move cursor to center of screen
-	var direction = -camera.project_ray_normal(target + resolution)
-	var target_location = camera.project_position(target + resolution, camera.near)
-	var cursor_location = camera.project_position(cursor.position + resolution, camera.near)
-	
-	var target_yaw = atan2(direction.x, direction.z)
-	var target_pitch = asin(-direction.y)
-	# Do checks to handle scenario where the cursor angle is "past" 360 degrees + or -
-	if target_yaw + PI < camera.rotation.y:
-		target_yaw += TAU
-	elif camera.rotation.y < target_yaw - PI:
-		target_yaw -= TAU
-	
-	var look_sensitivity := DataManager.settings.look_sensitivity
-	camera.rotation = Util.smerp3d(Vector3(target_pitch, target_yaw, 0.0), camera.rotation, true_delta, 1.0 / (4 * look_sensitivity * LOOK_SPEED))
-	camera.rotation.move_toward(Vector3(target_pitch, target_yaw, 0.0), look_sensitivity * LOOK_SPEED * true_delta)
-	focus_target =  camera.unproject_position(target_location) - resolution
-	cursor.position = camera.unproject_position(cursor_location) - resolution
 	
 func _focus_ray_cast():
 	var resolution = get_viewport().size / 2.0
 	var mouse: Vector2 = cursor.position
 	var space_state = get_world_3d().direct_space_state
 	var origin = camera.project_ray_origin(mouse + resolution)
-	var target = origin + camera.project_ray_normal(mouse + resolution) * 100
+	var target = origin + camera.project_ray_normal(mouse + resolution) * INTERACT_TEST_RANGE
 	var query = PhysicsRayQueryParameters3D.create(origin, target, 0b100)
 	query.collide_with_areas = true
 	query.collide_with_bodies = true
 	var result = space_state.intersect_ray(query)
+	
+	var selectable: bool = false
+	if "position" in result: # If we have the position of the intersection then we can interact with a door
+		selectable = (origin - result["position"]).length_squared() <= player_interact_range**2
 
-	if "collider" in result and result["collider"] is DreamDoor:
+	if selectable and "collider" in result and result["collider"] is DreamDoor:
 		result["collider"].interact()
 
 func _process_focus(delta: float):
@@ -125,9 +110,7 @@ func _process_focus(delta: float):
 	velocity.z = 0
 	camera.fov = move_toward(camera.fov, FOV_FOCUS, FOV_DELTA * true_delta)
 
-	if focus_look_time < Time.get_ticks_msec():
-		focus_target = cursor.position
-	_focus_look_towards(true_delta)
+	_focus_look_towards()
 
 	if Input.is_action_just_pressed("interact"):
 		_focus_ray_cast()
@@ -180,18 +163,16 @@ func _input_move(event: InputEvent):
 		elif look_direction.y > 180:
 			look_direction.y -= 360
 	elif event.is_action("forward"):
-		if event.is_pressed():
-			if not event.is_echo():
-				if Time.get_ticks_msec() < sprint_time:
-					is_foward_sprinting = true
-				sprint_time = Time.get_ticks_msec() + SPRINT_BUFFER
-		else:
+		if not event.is_pressed():
 			is_foward_sprinting = false
+		elif not event.is_echo():
+			if Time.get_ticks_msec() < sprint_time:
+				is_foward_sprinting = true
+			sprint_time = Time.get_ticks_msec() + SPRINT_BUFFER
 	
 func _input_focus(event: InputEvent):
 	if event is InputEventMouseMotion:
 		cursor.position += event.relative
-		focus_look_time = Time.get_ticks_msec() + LOOK_DELAY
 
 func _input(event: InputEvent):
 	if Input.is_action_pressed("focus"):

@@ -37,6 +37,10 @@ window/stretch/aspect="expand"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[global_group]
+
+dream_navigation="Nodes that react to dream doors navigating"
+
 [input]
 
 focus={

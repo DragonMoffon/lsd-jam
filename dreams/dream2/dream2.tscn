@@ -167,6 +167,3 @@ modulate = Color(18.892157, 18.892157, 18.892157, 1)
 pixel_size = 1.0
 texture_filter = 0
 texture = ExtResource("6_eq3u1")
-
-[connection signal="navigate_dream" from="DreamDoor" to="." method="_on_navigate_dream"]
-[connection signal="navigate_dream" from="DreamDoor2" to="." method="_on_navigate_dream"]

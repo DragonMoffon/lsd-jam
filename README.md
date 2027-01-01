@@ -5,7 +5,7 @@ I would love to make them all automated with single sources of truth, but I don'
 enough about Godot. Plus this is a game jam it is allowed to be a bit jank.
 
 ## Dream
-A `Dream` is a special subclass of `Node3D` when you create a new scene you can specifically set the root nodes type to be a `Dream`. The logic is defined in `res://dreams/dream.gd`. DreamLinks have to refer to scenes with dreams as the root node due to specific signals defined for `Dream` nodes.
+A `Dream` is a Node3D that will be loaded by the `DreamLoader`. Originally had special logic, but it has been removed for a better dev experience
 
 ## Dream Link
 DreamLinks are a custom resource defined in `res://dreams/dream_link.gd` you can create
@@ -15,14 +15,13 @@ disk and externally referenced.
 ### Link Location
 Once you've created the DreamLink the most important step is to set the 'dream' property.
 This is the path of the target dream's packed scene. The other key properties is the 'location',
-'pitch', 'yaw', and 'scale' properties which all modify how/where the player should appear in the
+'pitch', and 'yaw' properties which all modify how/where the player should appear in the
 linked dream. These are static values for now, but once we get more into how the weight system works
 we might add the ability for these to dynamically change with the weights.
 
 ### Weight Modifiers
-The link can also modify the player's `dream weights` which control what appears in dreams, and what dreams can be reached. The link uses a `WeightModifiers` object which has it's own section below. The
-
-**Adding new weights is the most error prone process and is detailed in its own section.**
+The link can also modify the player's `dream weights` which control what appears in dreams, and what dreams can be reached. The link uses a `WeightModifiers` object which has it's own section below. Adding a new weight
+is detailed below
 
 ## Dream Door
 DreamDoors are special subclasses of Area3D objects. Their logic is defined in `res://dreams/dream_door.gd`, and the copyable scene (prefab) is `res://dreams/dream_door.tscn`. To create a new dream door drag the scene file from the directory tree tab into the relevant scene tree. If you try create a `DreamDoor` node directly it will have missing configuration so don't.
@@ -30,7 +29,6 @@ DreamDoors are special subclasses of Area3D objects. Their logic is defined in `
 Once the dream door is created there are three steps to correctly setup the door
 1) Give the door a DreamLink. You can either create a new one or through the quickload you can select an existing DreamLink
 2) Give the door a CollisionShape3D or CollisionPolygon3D. This is required for the player to actually interact with the door
-3) Connect the DreamDoor's `navigate_dream` signal to the root `Dream` node. If this isn't done the door will detect the collision but the navigation system won't know to load the new dream.
 
 You can also set the dream door to ignore players clicking on them and/or ignore players walking into them.
 

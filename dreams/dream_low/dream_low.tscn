@@ -106,7 +106,3 @@ camera_attributes = SubResource("CameraAttributesPractical_svhrh")
 transform = Transform3D(0.8067637, 0.30519062, 0.5059558, -0.5683974, 0.16691874, 0.80564415, 0.16142155, -0.9375484, 0.30813348, 0, 0, 0)
 light_energy = 0.0
 sky_mode = 2
-
-[connection signal="navigate_dream" from="DreamDoor" to="." method="_on_navigate_dream"]
-[connection signal="navigate_dream" from="DreamDoor2" to="." method="_on_navigate_dream"]
-[connection signal="navigate_dream" from="DreamDoor3" to="." method="_on_navigate_dream"]

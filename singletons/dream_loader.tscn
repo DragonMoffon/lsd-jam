@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4avuwul8c8cc" path="res://singletons/dream_loader.gd" id="1_0me42"]
 [ext_resource type="PackedScene" uid="uid://dpxl6sd1264p0" path="res://player/player.tscn" id="2_mkjn1"]
 
-[node name="DreamLoader" type="Node3D" unique_id=1098553390 node_paths=PackedStringArray("player", "fader")]
+[node name="DreamLoader" type="Node3D" unique_id=1098553390 node_paths=PackedStringArray("player", "fader") groups=["dream_navigation"]]
 script = ExtResource("1_0me42")
 player = NodePath("Player")
 fader = NodePath("Screen Fade")

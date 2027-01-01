@@ -6,7 +6,6 @@ extends Node3D
 var current_dream: Dream
 var navigating: bool = false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
@@ -18,7 +17,7 @@ func _ready() -> void:
 func _on_save_loaded():
 	navigate_to_dream(DataManager.save.last_link, true)
 
-func _on_navigate_dream(link: DreamLink) -> void:
+func navigate_dream(link: DreamLink) -> void:
 	if link != null:
 		navigate_to_dream(link)
 	
@@ -62,7 +61,6 @@ func navigate_to_dream(link: DreamLink, skip_fade_in: bool = false):
 	current_dream = packed_dream.instantiate()
 	current_dream.position = Vector3(0.0, 0.0, 0.0)
 	add_child(current_dream)
-	current_dream.navigate_dream.connect(_on_navigate_dream)
 	
 	# wait frame to ensure the node has been added to node tree
 	await get_tree().process_frame
@@ -74,4 +72,3 @@ func navigate_to_dream(link: DreamLink, skip_fade_in: bool = false):
 	fader.visible = false
 	tween.kill()
 	navigating = false
-	print(DataManager.save.last_link)

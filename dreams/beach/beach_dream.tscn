@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bm8vw50vgh76"]
 
-[ext_resource type="Script" uid="uid://bai8ptanpo2yh" path="res://dreams/dream.gd" id="1_emhwv"]
 [ext_resource type="Material" uid="uid://dfoqradmbq0hw" path="res://dreams/beach/Motuihe Terrain Shader.tres" id="2_6ixuj"]
 [ext_resource type="ArrayMesh" uid="uid://b18adhsje8k7t" path="res://assets/models/Motuihe.obj" id="2_fpv5s"]
 [ext_resource type="Shape3D" uid="uid://d1pjym5k53gs7" path="res://dreams/beach/Motuihe Collision Mesh.tres" id="3_koqef"]
@@ -19,8 +18,6 @@ sky = SubResource("Sky_ntxi3")
 ssao_enabled = true
 
 [node name="BeachDream" type="Node3D" unique_id=113608429]
-script = ExtResource("1_emhwv")
-metadata/_custom_type_script = "uid://bai8ptanpo2yh"
 
 [node name="Island Mesh" type="MeshInstance3D" parent="." unique_id=1631265339]
 material_override = ExtResource("2_6ixuj")

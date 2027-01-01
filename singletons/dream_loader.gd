@@ -1,27 +1,28 @@
-extends Node3D
+extends Node
 
 @export var player: Player
 @export var fader: ColorRect
 @export_range(0.0, 10.0) var fade_time: float = 0.5
-var current_dream: Dream
+var current_dream: Node3D
 var navigating: bool = false
 
-func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
-	# TODO: This cannot be the best way to do this
-	DataManager.save_loaded.connect(_on_save_loaded)
-	if DataManager.save != null: # A save was autoloaded so load it
-		_on_save_loaded()
-		
-func _on_save_loaded():
-	navigate_to_dream(DataManager.save.last_link, true)
+signal dream_navigated
 
 func navigate_dream(link: DreamLink) -> void:
-	if link != null:
-		navigate_to_dream(link)
-	
-func navigate_to_dream(link: DreamLink, skip_fade_in: bool = false):
+	if link == null:
+		unload_dream()
+	else:
+		load_dream(link)
+
+func unload_dream():
+	if navigating or current_dream == null:
+		return
+		
+	current_dream.queue_free()
+	await get_tree().process_frame
+	current_dream = null
+
+func load_dream(link: DreamLink, skip_fade_in: bool = false) -> void:
 	if navigating: # If we are already navigating ignore any requests to navigate again
 		return 
 	navigating = true
@@ -36,7 +37,7 @@ func navigate_to_dream(link: DreamLink, skip_fade_in: bool = false):
 		fader.color = Color(link.fade_color, 0.0)
 	fader.visible = true
 	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_CUBIC).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_ignore_time_scale(true)
-	var fade_in = tween.tween_property(fader, "color:a", 1.0,  fade_time)
+	var fade_in = tween.tween_property(fader, "color:a", 1.0, fade_time)
 	tween.tween_property(fader, "color:a", 0.0,  fade_time)
 	await fade_in.finished
 	tween.pause()
@@ -72,3 +73,4 @@ func navigate_to_dream(link: DreamLink, skip_fade_in: bool = false):
 	fader.visible = false
 	tween.kill()
 	navigating = false
+	dream_navigated.emit()

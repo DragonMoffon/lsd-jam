@@ -1,5 +1,7 @@
 class_name Util
 
+const DEFAULT_WEIGHT_MODIFIERS_LOCATION := "res://dreams/default_weight_modifiers.tres"
+
 static func smerp(a: float, b: float, dt: float, h: float) -> float:
 	return a + (b - a) * exp(-dt / h)
 

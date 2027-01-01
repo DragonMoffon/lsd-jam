@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b60lxjexqt18o"]
 
-[ext_resource type="Script" uid="uid://bai8ptanpo2yh" path="res://dreams/dream.gd" id="1_xnxxy"]
 [ext_resource type="SphereMesh" uid="uid://bavspyhmw5yw5" path="res://assets/models/base_sphere.res" id="2_5dgdw"]
 [ext_resource type="PackedScene" uid="uid://oxa0jshvvlf5" path="res://dreams/dream_door.tscn" id="2_7vk2w"]
 [ext_resource type="Resource" uid="uid://qyaywypfrbku" path="res://dreams/dream2/dream1_link.tres" id="3_bx5kx"]
@@ -65,7 +64,6 @@ size = Vector3(100, 1, 100)
 
 [node name="Dream2" type="Node3D" unique_id=1621190644]
 process_mode = 1
-script = ExtResource("1_xnxxy")
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1832422129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6767216, 0, -2.4952087)

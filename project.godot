@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LSD Jam"
-run/main_scene="uid://dubta4gwupttf"
+run/main_scene="uid://bao3xr4rujd7a"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="DigitalDragons/LSD"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -29,8 +29,7 @@ DataManager="*uid://8k70ut3xttv4"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/resizable=false
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
 
 [editor]
 

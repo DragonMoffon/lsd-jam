@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ixnc2efdy1v4"]
+
+[ext_resource type="Script" uid="uid://b4utmahma6gaa" path="res://singletons/menu_loader.gd" id="1_778xn"]
+
+[node name="MenuLoader" type="Node3D" unique_id=1980298389]
+script = ExtResource("1_778xn")

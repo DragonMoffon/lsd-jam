@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bao3xr4rujd7a"]
 
 [ext_resource type="Shader" uid="uid://cs26io8gcvr3q" path="res://addons/ursc/canvas_item/dithering.gdshader" id="1_8yiqe"]
+[ext_resource type="Script" uid="uid://bulyg8j1hu5yx" path="res://singletons/root.gd" id="1_35uby"]
 [ext_resource type="PackedScene" uid="uid://duncpsbmdlla6" path="res://singletons/dream_loader.tscn" id="1_fgyl8"]
 [ext_resource type="Texture2D" uid="uid://cl73sl3ujyotn" path="res://addons/ursc/canvas_item/bayer_filters/bayer16.png" id="2_ucuid"]
+[ext_resource type="PackedScene" uid="uid://ixnc2efdy1v4" path="res://singletons/menu_loader.tscn" id="3_ucuid"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_35uby"]
 shader = ExtResource("1_8yiqe")
@@ -11,8 +13,10 @@ shader_parameter/dithering_pattern_texture = ExtResource("2_ucuid")
 
 [node name="Root" type="Node" unique_id=1710272751]
 process_mode = 3
+script = ExtResource("1_35uby")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=519151121]
+process_mode = 3
 material = SubResource("ShaderMaterial_35uby")
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,8 +27,15 @@ stretch = true
 stretch_shrink = 4
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1685050295]
+process_mode = 3
 handle_input_locally = false
 size = Vector2i(320, 180)
 render_target_update_mode = 4
 
+[node name="MenuLoader" parent="SubViewportContainer/SubViewport" unique_id=16136715 instance=ExtResource("3_ucuid")]
+process_mode = 1
+visible = false
+
 [node name="DreamLoader" parent="SubViewportContainer/SubViewport" unique_id=1098553390 instance=ExtResource("1_fgyl8")]
+process_mode = 1
+visible = false

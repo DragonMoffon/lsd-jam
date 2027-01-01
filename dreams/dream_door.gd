@@ -5,7 +5,7 @@ extends Area3D
 @export var link: DreamLink
 @export var is_touchable: bool = true
 @export var is_interactable: bool = true
-@export var weight_modifiers: WeightModifiers = preload(WeightGen.WEIGHT_MODIFIERS_DEFAULT_LOCATION)
+@export var weight_modifiers: WeightModifiers = preload(Util.DEFAULT_WEIGHT_MODIFIERS_LOCATION)
 
 func _ready():
 	if not body_entered.is_connected(touch):
@@ -25,3 +25,4 @@ func navigate(apply_weights: bool = true):
 	if apply_weights:
 		DataManager.update_weights(link.weight_modifiers, weight_modifiers)
 	get_tree().call_group("dream_navigation", "navigate_dream", link)
+ 

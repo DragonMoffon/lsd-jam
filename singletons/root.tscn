@@ -42,6 +42,7 @@ process_mode = 1
 player = NodePath("../Player")
 
 [node name="Player" parent="SubViewportContainer/SubViewport" unique_id=221209981 instance=ExtResource("6_pgfeo")]
+process_mode = 1
 
 [node name="Cursor" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=1634385153]
 process_mode = 3

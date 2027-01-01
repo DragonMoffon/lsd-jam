@@ -5,10 +5,8 @@ extends CharacterBody3D
 @export var camera: Camera3D
 @export var cursor: Sprite2D
 @export var collider: CapsuleShape3D
-@export_range(0.0, 2.0) var look_sensitivity: float = 1.0
 @export_range(0.0, 180.0) var focus_yaw_range: float = 15.0
 @export_range(0.0, 90.0) var focus_pitch_range: float = 15.0
-@export var headbob_amplitude := 0.1
 
 const FOV_MOVE := 75.0 # Field of view when moving around normally
 const FOV_FOCUS := 60.0 # Field of view when focusing/looking around
@@ -100,6 +98,7 @@ func _focus_look_towards(true_delta: float):
 	elif camera.rotation.y < target_yaw - PI:
 		target_yaw -= TAU
 	
+	var look_sensitivity := DataManager.settings.look_sensitivity
 	camera.rotation = Util.smerp3d(Vector3(target_pitch, target_yaw, 0.0), camera.rotation, true_delta, 1.0 / (4 * look_sensitivity * LOOK_SPEED))
 	camera.rotation.move_toward(Vector3(target_pitch, target_yaw, 0.0), look_sensitivity * LOOK_SPEED * true_delta)
 	focus_target =  camera.unproject_position(target_location) - resolution
@@ -134,6 +133,7 @@ func _process_focus(delta: float):
 		_focus_ray_cast()
 		
 func _headbob(time: float) -> Vector3:
+	var headbob_amplitude = DataManager.settings.headbob_amplitude
 	return Vector3(
 		cos(time * BOB_FREQ / 2) * headbob_amplitude,
 		0.8 + sin(time * BOB_FREQ) * headbob_amplitude,
@@ -172,6 +172,7 @@ func _physics_process(delta: float) -> void:
 		
 func _input_move(event: InputEvent):
 	if event is InputEventMouseMotion:
+		var look_sensitivity = DataManager.settings.look_sensitivity
 		look_direction.x =  clamp(look_direction.x - event.screen_relative.y * LOOK_SPEED * look_sensitivity, -89, 89)
 		look_direction.y = fmod(look_direction.y - event.screen_relative.x * LOOK_SPEED * look_sensitivity, 360);
 		if look_direction.y < -180:

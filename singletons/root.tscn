@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://duncpsbmdlla6" path="res://singletons/dream_loader.tscn" id="1_fgyl8"]
 [ext_resource type="Texture2D" uid="uid://cl73sl3ujyotn" path="res://addons/ursc/canvas_item/bayer_filters/bayer16.png" id="2_ucuid"]
 [ext_resource type="PackedScene" uid="uid://ixnc2efdy1v4" path="res://singletons/menu_loader.tscn" id="3_ucuid"]
+[ext_resource type="PackedScene" uid="uid://dpxl6sd1264p0" path="res://player/player.tscn" id="6_pgfeo"]
+[ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://player/cursor.png" id="7_hvug5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_35uby"]
 shader = ExtResource("1_8yiqe")
@@ -34,8 +36,14 @@ render_target_update_mode = 4
 
 [node name="MenuLoader" parent="SubViewportContainer/SubViewport" unique_id=16136715 instance=ExtResource("3_ucuid")]
 process_mode = 1
-visible = false
 
-[node name="DreamLoader" parent="SubViewportContainer/SubViewport" unique_id=1098553390 instance=ExtResource("1_fgyl8")]
+[node name="DreamLoader" parent="SubViewportContainer/SubViewport" unique_id=1098553390 node_paths=PackedStringArray("player") instance=ExtResource("1_fgyl8")]
 process_mode = 1
+player = NodePath("../Player")
+
+[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=221209981 instance=ExtResource("6_pgfeo")]
+
+[node name="Cursor" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=1634385153]
+process_mode = 3
 visible = false
+texture = ExtResource("7_hvug5")

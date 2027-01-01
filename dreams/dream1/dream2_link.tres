@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DreamLink" format=3 uid="uid://cgdggkecpc6ab"]
 
 [ext_resource type="Script" uid="uid://7h6kyhy3kqgu" path="res://dreams/dream_link.gd" id="1_3f7un"]
-[ext_resource type="Resource" uid="uid://dmxflequh6cek" path="res://dreams/default_dream_weight_modifiers.tres" id="2_rymbs"]
+[ext_resource type="Resource" uid="uid://d5oxi76kpxck" path="res://dreams/default_weight_modifiers.tres" id="2_rymbs"]
 
 [resource]
 script = ExtResource("1_3f7un")
@@ -11,4 +11,5 @@ dream = "uid://b60lxjexqt18o"
 location = Vector3(-7.649, 16.597, -1.326)
 pitch = -33.0
 yaw = -90.0
+weight_modifiers = ExtResource("2_rymbs")
 metadata/_custom_type_script = "uid://7h6kyhy3kqgu"

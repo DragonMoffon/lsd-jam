@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="WeightModifiers" format=3 uid="uid://d5oxi76kpxck"]
+
+[ext_resource type="Script" uid="uid://bf307mllbswno" path="res://lib/codegen/weight_modifiers.gd" id="1_vyvq2"]
+
+[resource]
+script = ExtResource("1_vyvq2")

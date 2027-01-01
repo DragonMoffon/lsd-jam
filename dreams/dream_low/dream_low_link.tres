@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DreamLink" format=3 uid="uid://b4kvv1u30h3x4"]
 
 [ext_resource type="Script" uid="uid://7h6kyhy3kqgu" path="res://dreams/dream_link.gd" id="1_k5fj5"]
-[ext_resource type="Script" uid="uid://bf307mllbswno" path="res://dreams/dream_weights.gd" id="2_blhx8"]
+[ext_resource type="Script" uid="uid://bf307mllbswno" path="res://lib/codegen/weight_modifiers.gd" id="2_blhx8"]
 
 [sub_resource type="Resource" id="Resource_2jjm7"]
 script = ExtResource("2_blhx8")

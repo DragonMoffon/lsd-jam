@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DreamLink" format=3 uid="uid://bnbomch5y5etm"]
 
 [ext_resource type="Script" uid="uid://7h6kyhy3kqgu" path="res://dreams/dream_link.gd" id="1_jfj5y"]
-[ext_resource type="Resource" uid="uid://dmxflequh6cek" path="res://dreams/default_dream_weight_modifiers.tres" id="2_6ejm2"]
+[ext_resource type="Resource" uid="uid://d5oxi76kpxck" path="res://dreams/default_weight_modifiers.tres" id="2_jfj5y"]
 
 [resource]
 script = ExtResource("1_jfj5y")
@@ -9,4 +9,5 @@ name = "Beach Reward Link"
 fade_color = Color(1, 1, 1, 1)
 dream = "uid://bm8vw50vgh76"
 location = Vector3(0, 30, 0)
+weight_modifiers = ExtResource("2_jfj5y")
 metadata/_custom_type_script = "uid://7h6kyhy3kqgu"

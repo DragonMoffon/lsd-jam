@@ -52,9 +52,10 @@ stored in the player's save data to check.
 
 ## Adding new weightss
 
-This is mostly for my sake, but the steps to adding a new weight modifier are:
-1) Create a new \<weight\>_changed signal, and \<weight\> property with a custom setter method in `res://save_data.gd`
-2) Add a new \<weight\>_changed signal to `res://singletons/autoload/data_manager.gd`
-3) Add that signal to the `_connect_save_signals` and `_disconnect_save_signals` methods
-4) Add the new weight and its modification method to `res://dream/dream_weights.gd`
-5) Add the new weight to the `WeightModifiers.update_weights` method
+Because adding new weights was really error prone originally I've setup a tool script that autogenerates all of the files that change when new weights are added.
+Files will still break if they reference a weight that gets deleted/renamed. I can't do much about that. This makes adding a new weight really easy!
+1) Open `res://codegen/generate_weights.gd`
+2) Add a new "<weight_name>": <default_value>. key-value pair to the `WEIGHTS` dictionary
+3) right-click `res://codegen/generate_weights.gd` in the editor or in the file browser and click the `run` button.
+
+Note! The godot editor takes a little bit to update the displayed text when the underlying file changes, but it has actually changed.

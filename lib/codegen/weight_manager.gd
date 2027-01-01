@@ -7,14 +7,17 @@ var save: SaveData
 signal weights_changed
 signal integrity_changed(old: float, new: float); func _on_integrity_changed(old: float, new: float): integrity_changed.emit(old, new)
 signal lucidity_changed(old: float, new: float); func _on_lucidity_changed(old: float, new: float): lucidity_changed.emit(old, new)
+signal empathy_changed(old: float, new: float); func _on_empathy_changed(old: float, new: float): empathy_changed.emit(old, new)
 signal scale_changed(old: float, new: float); func _on_scale_changed(old: float, new: float): scale_changed.emit(old, new)
 
 func _connect_save_signals():
 	save.integrity_changed.connect(_on_integrity_changed)
 	save.lucidity_changed.connect(_on_lucidity_changed)
+	save.empathy_changed.connect(_on_empathy_changed)
 	save.scale_changed.connect(_on_scale_changed)
 
 func _disconnect_save_signals():
 	save.integrity_changed.disconnect(_on_integrity_changed)
 	save.lucidity_changed.disconnect(_on_lucidity_changed)
+	save.empathy_changed.disconnect(_on_empathy_changed)
 	save.scale_changed.disconnect(_on_scale_changed)

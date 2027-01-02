@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvqvxllcuds1v"
-path="res://.godot/imported/LargePanel.png-d0f2f52a3cba1a62c228f82bd2b44c01.ctex"
+uid="uid://bjylirplw6x7c"
+path="res://.godot/imported/MenuPanelNinePatch.png-5715728a4815540aba05658d45c6ceeb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/LargePanel.png"
-dest_files=["res://.godot/imported/LargePanel.png-d0f2f52a3cba1a62c228f82bd2b44c01.ctex"]
+source_file="res://assets/images/MenuPanelNinePatch.png"
+dest_files=["res://.godot/imported/MenuPanelNinePatch.png-5715728a4815540aba05658d45c6ceeb.ctex"]
 
 [params]
 

@@ -4,10 +4,14 @@
 [ext_resource type="Script" uid="uid://gprsnh04tne5" path="res://menus/menu.gd" id="2_lktk8"]
 [ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://assets/images/cursor.png" id="2_llsjr"]
 [ext_resource type="Texture2D" uid="uid://bjd5tklnb5mi6" path="res://assets/images/MenuButton.png" id="3_efgme"]
-[ext_resource type="Texture2D" uid="uid://bjylirplw6x7c" path="res://assets/images/NinePatch.png" id="3_lktk8"]
+[ext_resource type="Texture2D" uid="uid://bjylirplw6x7c" path="res://assets/images/MenuPanelNinePatch.png" id="3_lktk8"]
 [ext_resource type="Script" uid="uid://bxwr7jjr6ymao" path="res://menus/cursor.gd" id="3_npoke"]
+[ext_resource type="Texture2D" uid="uid://bvlj5f7i7l4an" path="res://assets/images/SaveButton.png" id="5_xue4n"]
+[ext_resource type="FontFile" uid="uid://bpj3d0s0bvquv" path="res://assets/fonts/gohu.ttf" id="5_y1n85"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_thnhf"]
+font = ExtResource("5_y1n85")
+font_color = Color(0.94509804, 0.92156863, 0.85882354, 1)
 
 [sub_resource type="GDScript" id="GDScript_m4p1c"]
 script/source = "extends TextureButton
@@ -18,6 +22,26 @@ func _on_mouse_entered() -> void:
 func _on_pressed() -> void:
 	print(\"Play\")
 "
+
+[sub_resource type="LabelSettings" id="LabelSettings_ak7tf"]
+line_spacing = 5.0
+font = ExtResource("5_y1n85")
+font_color = Color(0.94509804, 0.92156863, 0.85882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m4p1c"]
+font = ExtResource("5_y1n85")
+font_size = 8
+font_color = Color(0.94509804, 0.92156863, 0.85882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hrkic"]
+font = ExtResource("5_y1n85")
+font_size = 8
+font_color = Color(0.94509804, 0.92156863, 0.85882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_u1eok"]
+font = ExtResource("5_y1n85")
+font_size = 10
+font_color = Color(0.94509804, 0.92156863, 0.85882354, 1)
 
 [node name="Overlay" type="Control" unique_id=1327279003]
 custom_minimum_size = Vector2(320, 180)
@@ -191,6 +215,59 @@ patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
 
+[node name="BoxContainer" type="BoxContainer" parent="Menus/SavesMenu/SavePanel1" unique_id=1573787204]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical = true
+
+[node name="Name" type="Label" parent="Menus/SavesMenu/SavePanel1/BoxContainer" unique_id=1339652227]
+layout_mode = 2
+text = "Save 1"
+label_settings = SubResource("LabelSettings_ak7tf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Playtime" type="Label" parent="Menus/SavesMenu/SavePanel1/BoxContainer" unique_id=524119394]
+layout_mode = 2
+text = "-- : -- : --"
+label_settings = SubResource("LabelSettings_m4p1c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Completion" type="Label" parent="Menus/SavesMenu/SavePanel1/BoxContainer" unique_id=1157119733]
+layout_mode = 2
+text = "000%"
+label_settings = SubResource("LabelSettings_hrkic")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Menus/SavesMenu/SavePanel1/BoxContainer" unique_id=668881320]
+layout_mode = 2
+texture_normal = ExtResource("5_xue4n")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Menus/SavesMenu/SavePanel1/BoxContainer/TextureButton" unique_id=1823307041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+label_settings = SubResource("LabelSettings_u1eok")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SavePanel2" type="NinePatchRect" parent="Menus/SavesMenu" unique_id=1268897398]
 layout_mode = 0
 offset_left = -58.0
@@ -203,6 +280,59 @@ patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
 
+[node name="BoxContainer" type="BoxContainer" parent="Menus/SavesMenu/SavePanel2" unique_id=2111662268]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical = true
+
+[node name="Name" type="Label" parent="Menus/SavesMenu/SavePanel2/BoxContainer" unique_id=823149889]
+layout_mode = 2
+text = "Save 2"
+label_settings = SubResource("LabelSettings_ak7tf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Playtime" type="Label" parent="Menus/SavesMenu/SavePanel2/BoxContainer" unique_id=423907666]
+layout_mode = 2
+text = "-- : -- : --"
+label_settings = SubResource("LabelSettings_m4p1c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Completion" type="Label" parent="Menus/SavesMenu/SavePanel2/BoxContainer" unique_id=623422351]
+layout_mode = 2
+text = "000%"
+label_settings = SubResource("LabelSettings_hrkic")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Menus/SavesMenu/SavePanel2/BoxContainer" unique_id=1657586958]
+layout_mode = 2
+texture_normal = ExtResource("5_xue4n")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Menus/SavesMenu/SavePanel2/BoxContainer/TextureButton" unique_id=540669411]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+label_settings = SubResource("LabelSettings_u1eok")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="SavePanel3" type="NinePatchRect" parent="Menus/SavesMenu" unique_id=451833998]
 layout_mode = 0
 offset_left = 24.0
@@ -214,6 +344,59 @@ patch_margin_left = 3
 patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
+
+[node name="BoxContainer" type="BoxContainer" parent="Menus/SavesMenu/SavePanel3" unique_id=2104968430]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical = true
+
+[node name="Name" type="Label" parent="Menus/SavesMenu/SavePanel3/BoxContainer" unique_id=356043586]
+layout_mode = 2
+text = "Save 3"
+label_settings = SubResource("LabelSettings_ak7tf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Playtime" type="Label" parent="Menus/SavesMenu/SavePanel3/BoxContainer" unique_id=488614547]
+layout_mode = 2
+text = "-- : -- : --"
+label_settings = SubResource("LabelSettings_m4p1c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Completion" type="Label" parent="Menus/SavesMenu/SavePanel3/BoxContainer" unique_id=1427816458]
+layout_mode = 2
+text = "000%"
+label_settings = SubResource("LabelSettings_hrkic")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Menus/SavesMenu/SavePanel3/BoxContainer" unique_id=1193870144]
+layout_mode = 2
+texture_normal = ExtResource("5_xue4n")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Menus/SavesMenu/SavePanel3/BoxContainer/TextureButton" unique_id=1575421371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+label_settings = SubResource("LabelSettings_u1eok")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SettingsMenu" type="Control" parent="Menus" unique_id=1672610379]
 anchors_preset = 0
@@ -306,8 +489,8 @@ script = ExtResource("3_npoke")
 [node name="GuiCamera" type="Camera2D" parent="." unique_id=203732776]
 
 [connection signal="main_menu_shown" from="Menus" to="Menus" method="_on_main_menu_shown"]
-[connection signal="pressed" from="Menus/MainMenu/PlayButton" to="Menus" method="hide_menus"]
 [connection signal="pressed" from="Menus/MainMenu/PlayButton" to="Menus" method="play_game"]
+[connection signal="pressed" from="Menus/MainMenu/PlayButton" to="Menus" method="hide_menus"]
 [connection signal="pressed" from="Menus/MainMenu/SavesButton" to="Menus" method="show_saves_menu"]
 [connection signal="pressed" from="Menus/MainMenu/SettingsButton" to="Menus" method="show_settings_menu"]
 [connection signal="pressed" from="Menus/MainMenu/CreditsButton" to="Menus" method="show_credits_menu"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjylirplw6x7c"
-path="res://.godot/imported/NinePatch.png-29af7401f2d19c0089c166c62b4cd654.ctex"
+uid="uid://dq15djv1gd8sb"
+path="res://.godot/imported/SaveButtonNinePatch.png-070571f24d5570a58934de5227a793c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/NinePatch.png"
-dest_files=["res://.godot/imported/NinePatch.png-29af7401f2d19c0089c166c62b4cd654.ctex"]
+source_file="res://assets/images/SaveButtonNinePatch.png"
+dest_files=["res://.godot/imported/SaveButtonNinePatch.png-070571f24d5570a58934de5227a793c4.ctex"]
 
 [params]
 

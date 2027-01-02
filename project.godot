@@ -43,6 +43,10 @@ version_control/autoload_on_startup=true
 
 environment_loader="Nodes that react to dream doors navigating"
 
+[gui]
+
+theme/default_font_antialiasing=0
+
 [input]
 
 focus={

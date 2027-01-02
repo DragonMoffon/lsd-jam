@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="LSD Jam"
+config/name="DreamDoor - LSD Jam"
 config/version="0.03.01.2027"
 run/main_scene="uid://bao3xr4rujd7a"
 config/use_custom_user_dir=true

@@ -29,7 +29,6 @@ func _unset_timer():
 
 func _timer_elapsed():
 	play_time += 1
-	print("Now played for %s seconds" % play_time)
 
 func _init(init_time: int = 0, init_link: DreamLink = null, init_keys: Dictionary[String, DreamKey] = {}):
 	if init_link == null:

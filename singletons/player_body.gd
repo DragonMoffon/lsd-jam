@@ -33,7 +33,6 @@ func _ready():
 	Player.player_body = self 
 
 func spawn(new_location: Vector3, new_pitch: float = 0.0, new_yaw: float = 0.0):
-	Player.cursor.position = Vector2(0.0, 0.0)
 	sprint_time = Time.get_ticks_msec()
 	
 	position = new_location

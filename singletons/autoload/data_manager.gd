@@ -1,15 +1,17 @@
 extends WeightManager
 
-const SETTINGS_PATH = "user://settings.res"
-const SAVE1_PATH = "user://save1.res"
-const SAVE2_PATH = "user://save2.res"
-const SAVE3_PATH = "user://save3.res"
+const SETTINGS_PATH = "user://settings.tres"
+const SAVE1_PATH = "user://save1.tres"
+const SAVE2_PATH = "user://save2.tres"
+const SAVE3_PATH = "user://save3.tres"
 
 @export var settings_override: Settings
 @export var save_override: SaveData
 @export var duplicate_settings: bool = false
 @export var duplicate_save: bool = false
 var settings: Settings
+
+@onready var save_timer: Timer = $SaveTimer
 
 signal settings_loaded
 signal save_loaded
@@ -107,14 +109,13 @@ func load_save(save_data: SaveData) -> bool:
 		return false
 	if save == save_data:
 		return false
-	if save != null:
-		write_save(save)
-		_disconnect_save_signals()
+	_unload_save()
 	save = save_data
 	settings.active_save_path = save.resource_path
 	_connect_save_signals()
 	# TODO: Actual save loading steps
 	get_tree().call_group("environment_loader", "navigate_dream", save.last_link)
+	save.set_timer(save_timer)
 	
 	save_loaded.emit()
 	return true
@@ -126,16 +127,20 @@ func load_save_path(save_path: String) -> bool:
 	return load_save(ResourceLoader.load(save_path))
 	
 func unload_save():
+	_unload_save()
+	get_tree().call_group("environment_loader", "navigate_scene", "res://menus/main_menu_scene.tscn")
+	
+func _unload_save():
 	if save == null:
 		return
-	
+		
 	write_save(save)
 	_disconnect_save_signals()
+	save.set_timer(null)
 	save = null
-	get_tree().call_group("environment_loader", "navigate_scene", "res://menus/main_menu_scene.tscn")
-
+	
 func write_save(save_data: SaveData):
 	 # If we are duplicating the save then we don't want to actually change what is on disk
 	if duplicate_save:
 		return
-	ResourceSaver.save(save_data, save_data.resource_path)
+	ResourceSaver.save(save_data)

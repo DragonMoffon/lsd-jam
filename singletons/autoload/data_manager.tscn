@@ -10,3 +10,6 @@ settings_override = ExtResource("2_gxl74")
 save_override = ExtResource("3_cnuqi")
 duplicate_settings = true
 duplicate_save = true
+
+[node name="SaveTimer" type="Timer" parent="." unique_id=1516317239]
+ignore_time_scale = true

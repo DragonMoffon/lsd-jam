@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b34yxrevtbak0"]
+
+[ext_resource type="Script" uid="uid://cs3x6cw2oojlr" path="res://singletons/autoload/player.gd" id="1_yo4tc"]
+
+[node name="Player" type="Node" unique_id=573326180]
+process_mode = 3
+script = ExtResource("1_yo4tc")
+metadata/_custom_type_script = "uid://cs3x6cw2oojlr"

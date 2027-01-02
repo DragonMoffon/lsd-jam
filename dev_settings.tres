@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_xc8o3")
-load_automatically = true
 metadata/_custom_type_script = "uid://ntva0x2e2voo"

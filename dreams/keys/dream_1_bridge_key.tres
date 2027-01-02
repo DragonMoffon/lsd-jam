@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DreamKey" format=3 uid="uid://dwafh802w3qud"]
+
+[ext_resource type="Script" uid="uid://cob08inuturlp" path="res://dreams/dream_key.gd" id="1_pj70o"]
+
+[resource]
+script = ExtResource("1_pj70o")
+name = "Bridge Key"
+metadata/_custom_type_script = "uid://cob08inuturlp"

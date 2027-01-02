@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://ixnc2efdy1v4"]
+
+[ext_resource type="Script" uid="uid://36tm43lk0dtl" path="res://menus/menu_manager.gd" id="1_lktk8"]
+[ext_resource type="Script" uid="uid://gprsnh04tne5" path="res://menus/menu.gd" id="2_lktk8"]
+[ext_resource type="Texture2D" uid="uid://bol8h56dwuass" path="res://assets/images/cursor.png" id="2_llsjr"]
+[ext_resource type="Texture2D" uid="uid://bjd5tklnb5mi6" path="res://assets/images/MenuButton.png" id="3_efgme"]
+[ext_resource type="Texture2D" uid="uid://bjylirplw6x7c" path="res://assets/images/NinePatch.png" id="3_lktk8"]
+[ext_resource type="Script" uid="uid://bxwr7jjr6ymao" path="res://menus/cursor.gd" id="3_npoke"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_thnhf"]
+
+[sub_resource type="GDScript" id="GDScript_m4p1c"]
+script/source = "extends TextureButton
+
+func _on_mouse_entered() -> void:
+	print(\"Hovered\")
+
+func _on_pressed() -> void:
+	print(\"Play\")
+"
+
+[node name="Overlay" type="Control" unique_id=1327279003]
+custom_minimum_size = Vector2(320, 180)
+custom_maximum_size = Vector2(320, 180)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -960.0
+offset_bottom = -540.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="GuiCamera" type="Camera2D" parent="." unique_id=203732776]
+position = Vector2(160, 90)
+
+[node name="Menus" type="ColorRect" parent="." unique_id=1896562276]
+visible = false
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.19607843)
+script = ExtResource("1_lktk8")
+
+[node name="MainMenu" type="Control" parent="Menus" unique_id=2019650361]
+anchors_preset = 0
+offset_left = 160.0
+offset_top = 90.0
+offset_right = 160.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("2_lktk8")
+
+[node name="PlayButton" type="TextureButton" parent="Menus/MainMenu" unique_id=1031147896]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -81.0
+offset_right = -60.0
+offset_bottom = -51.0
+texture_normal = ExtResource("3_efgme")
+
+[node name="Label" type="Label" parent="Menus/MainMenu/PlayButton" unique_id=918837909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SavesButton" type="TextureButton" parent="Menus/MainMenu" unique_id=55940782]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -48.0
+offset_right = -60.0
+offset_bottom = -18.0
+texture_normal = ExtResource("3_efgme")
+
+[node name="Label" type="Label" parent="Menus/MainMenu/SavesButton" unique_id=524213472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Saves"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsButton" type="TextureButton" parent="Menus/MainMenu" unique_id=503227804]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -15.0
+offset_right = -60.0
+offset_bottom = 15.0
+texture_normal = ExtResource("3_efgme")
+
+[node name="Label" type="Label" parent="Menus/MainMenu/SettingsButton" unique_id=502996817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsButton" type="TextureButton" parent="Menus/MainMenu" unique_id=946764065]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 18.0
+offset_right = -60.0
+offset_bottom = 48.0
+texture_normal = ExtResource("3_efgme")
+
+[node name="Label" type="Label" parent="Menus/MainMenu/CreditsButton" unique_id=1871536377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Credits"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="TextureButton" parent="Menus/MainMenu" unique_id=805074370]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 51.0
+offset_right = -60.0
+offset_bottom = 81.0
+texture_normal = ExtResource("3_efgme")
+
+[node name="Label" type="Label" parent="Menus/MainMenu/QuitButton" unique_id=731198828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SavesMenu" type="Control" parent="Menus" unique_id=13948759]
+anchors_preset = 0
+offset_left = 160.0
+offset_top = 270.0
+offset_right = 160.0
+offset_bottom = 270.0
+mouse_filter = 2
+script = ExtResource("2_lktk8")
+
+[node name="ReturnButton" type="TextureButton" parent="Menus/SavesMenu" unique_id=1279102591]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 51.0
+offset_right = -60.0
+offset_bottom = 81.0
+texture_normal = ExtResource("3_efgme")
+script = SubResource("GDScript_m4p1c")
+
+[node name="Label" type="Label" parent="Menus/SavesMenu/ReturnButton" unique_id=703510651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SavePanel1" type="NinePatchRect" parent="Menus/SavesMenu" unique_id=470235854]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -48.0
+offset_right = -60.0
+offset_bottom = 48.0
+texture = ExtResource("3_lktk8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="SavePanel2" type="NinePatchRect" parent="Menus/SavesMenu" unique_id=1268897398]
+layout_mode = 0
+offset_left = -58.0
+offset_top = -48.0
+offset_right = 22.0
+offset_bottom = 48.0
+texture = ExtResource("3_lktk8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="SavePanel3" type="NinePatchRect" parent="Menus/SavesMenu" unique_id=451833998]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -48.0
+offset_right = 104.0
+offset_bottom = 48.0
+texture = ExtResource("3_lktk8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="SettingsMenu" type="Control" parent="Menus" unique_id=1672610379]
+anchors_preset = 0
+offset_left = 480.0
+offset_top = 90.0
+offset_right = 480.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("2_lktk8")
+
+[node name="Settings Panel" type="NinePatchRect" parent="Menus/SettingsMenu" unique_id=283208252]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -48.0
+offset_right = 106.0
+offset_bottom = 48.0
+texture = ExtResource("3_lktk8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="ReturnButton" type="TextureButton" parent="Menus/SettingsMenu" unique_id=1263223660]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 51.0
+offset_right = -60.0
+offset_bottom = 81.0
+texture_normal = ExtResource("3_efgme")
+script = SubResource("GDScript_m4p1c")
+
+[node name="Label" type="Label" parent="Menus/SettingsMenu/ReturnButton" unique_id=1329278126]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsMenu" type="Control" parent="Menus" unique_id=1110751769]
+anchors_preset = 0
+offset_left = -180.0
+offset_top = 90.0
+offset_right = -180.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("2_lktk8")
+
+[node name="CreditsPanel" type="NinePatchRect" parent="Menus/CreditsMenu" unique_id=1186688302]
+layout_mode = 0
+offset_left = -140.0
+offset_top = -49.0
+offset_right = 106.0
+offset_bottom = 47.0
+texture = ExtResource("3_lktk8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="ReturnButton" type="TextureButton" parent="Menus/CreditsMenu" unique_id=1603277813]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 51.0
+offset_right = -60.0
+offset_bottom = 81.0
+texture_normal = ExtResource("3_efgme")
+script = SubResource("GDScript_m4p1c")
+
+[node name="Label" type="Label" parent="Menus/CreditsMenu/ReturnButton" unique_id=95357886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+label_settings = SubResource("LabelSettings_thnhf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=239703894]
+texture = ExtResource("2_llsjr")
+script = ExtResource("3_npoke")
+
+[connection signal="main_menu_shown" from="Menus" to="Menus" method="_on_main_menu_shown"]
+[connection signal="pressed" from="Menus/MainMenu/PlayButton" to="Menus" method="hide_menus"]
+[connection signal="pressed" from="Menus/MainMenu/PlayButton" to="Menus" method="play_game"]
+[connection signal="pressed" from="Menus/MainMenu/SavesButton" to="Menus" method="show_saves_menu"]
+[connection signal="pressed" from="Menus/MainMenu/SettingsButton" to="Menus" method="show_settings_menu"]
+[connection signal="pressed" from="Menus/MainMenu/CreditsButton" to="Menus" method="show_credits_menu"]
+[connection signal="pressed" from="Menus/MainMenu/QuitButton" to="Menus" method="quit_game"]
+[connection signal="pressed" from="Menus/SavesMenu/ReturnButton" to="Menus" method="show_main_menu"]
+[connection signal="pressed" from="Menus/SavesMenu/ReturnButton" to="Menus/SavesMenu" method="hide_menu"]
+[connection signal="pressed" from="Menus/SettingsMenu/ReturnButton" to="Menus" method="show_main_menu"]
+[connection signal="pressed" from="Menus/SettingsMenu/ReturnButton" to="Menus/SettingsMenu" method="hide_menu"]
+[connection signal="pressed" from="Menus/CreditsMenu/ReturnButton" to="Menus" method="show_main_menu"]
+[connection signal="pressed" from="Menus/CreditsMenu/ReturnButton" to="Menus/CreditsMenu" method="hide_menu"]

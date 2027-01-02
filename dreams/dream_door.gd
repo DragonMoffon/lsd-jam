@@ -3,6 +3,7 @@ extends Area3D
 
 @export_category("Link Details")
 @export var link: DreamLink
+@export var key: DreamKey
 @export var is_touchable: bool = true
 @export var is_interactable: bool = true
 @export var weight_modifiers: WeightModifiers = preload(Util.DEFAULT_WEIGHT_MODIFIERS_LOCATION)
@@ -24,5 +25,5 @@ func navigate(apply_weights: bool = true):
 		return
 	if apply_weights:
 		DataManager.update_weights(link.weight_modifiers, weight_modifiers)
-	get_tree().call_group("dream_navigation", "navigate_dream", link)
+	get_tree().call_group("environment_loader", "navigate_dream", link)
  

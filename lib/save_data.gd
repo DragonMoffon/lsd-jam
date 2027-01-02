@@ -17,6 +17,7 @@ func set_timer(timer: Timer):
 		return
 	timer.stop()
 	timer.timeout.connect(_timer_elapsed)
+	_timer = timer
 	timer.start()
 		
 func _unset_timer():

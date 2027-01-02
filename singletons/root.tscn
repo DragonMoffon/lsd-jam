@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://duncpsbmdlla6" path="res://singletons/dream_loader.tscn" id="1_fgyl8"]
 [ext_resource type="Texture2D" uid="uid://b4db2jde8qsqg" path="res://assets/images/bayer/32x32.png" id="3_35uby"]
 [ext_resource type="PackedScene" uid="uid://ixnc2efdy1v4" path="res://singletons/overlay.tscn" id="5_35uby"]
+[ext_resource type="FontFile" uid="uid://bpj3d0s0bvquv" path="res://assets/fonts/gohu.ttf" id="6_pgfeo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_35uby"]
 shader = ExtResource("1_8yiqe")
@@ -13,6 +14,7 @@ shader_parameter/dithering_pattern_texture = ExtResource("3_35uby")
 
 [sub_resource type="LabelSettings" id="LabelSettings_35uby"]
 line_spacing = 6.0
+font = ExtResource("6_pgfeo")
 font_size = 12
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
@@ -64,7 +66,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "V0.0"
+text = "V0.0 "
 label_settings = SubResource("LabelSettings_35uby")
 horizontal_alignment = 2
 vertical_alignment = 2

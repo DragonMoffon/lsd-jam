@@ -26,9 +26,6 @@ func quit_game():
 func play_game():
 	if get_tree().paused:
 		get_tree().paused = false
-	if Player.state != Player.GameState.MENU:
-		return
-	
 	DataManager.load_save(null)
 
 func hide_menus():
@@ -92,5 +89,6 @@ func _input(event):
 			show_menus()
 		elif visible_menu != main_menu:
 			show_main_menu()
-		elif Player.state == Player.GameState.PAUSED:
+		elif DataManager.is_save_loaded():
 			hide_menus()
+			get_tree().paused = false

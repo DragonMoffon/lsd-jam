@@ -24,7 +24,7 @@ buses/default_bus_layout=""
 [autoload]
 
 DataManager="*uid://8k70ut3xttv4"
-Player="*uid://cs3x6cw2oojlr"
+Player="*uid://b34yxrevtbak0"
 
 [display]
 

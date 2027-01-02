@@ -3,7 +3,6 @@ extends CharacterBody3D
 
 
 @export var camera: Camera3D
-@export var cursor: Sprite2D
 @export var collider: CapsuleShape3D
 @export_range(0.0, 180.0) var focus_yaw_range: float = 15.0
 @export_range(0.0, 90.0) var focus_pitch_range: float = 15.0
@@ -34,7 +33,7 @@ func _ready():
 	Player.player_body = self 
 
 func spawn(new_location: Vector3, new_pitch: float = 0.0, new_yaw: float = 0.0):
-	cursor.position = Vector2(0.0, 0.0)
+	Player.cursor.position = Vector2(0.0, 0.0)
 	sprint_time = Time.get_ticks_msec()
 	
 	position = new_location
@@ -58,12 +57,12 @@ func spawn(new_location: Vector3, new_pitch: float = 0.0, new_yaw: float = 0.0):
 func _process_move(delta: float):
 	var true_delta = delta / Engine.get_time_scale()
 	Engine.set_time_scale(move_toward(Engine.get_time_scale(), BASE_TIMESCALE, TIMESCALE_DELTA * true_delta))
-	cursor.position = Util.smerp2d(cursor.position, Vector2(0.0, 0.0), true_delta,  0.01)
+	Player.cursor.position = Util.smerp2d(Player.cursor.position, Vector2(0.0, 0.0), true_delta,  0.01)
 	
 	# Camera look code
 	camera.fov = move_toward(camera.fov, FOV_MOVE, FOV_DELTA * true_delta)
 	var resolution : Vector2 = get_viewport().size / 2.0
-	var mouse_offset : Vector2 = cursor.position / resolution
+	var mouse_offset : Vector2 = Player.cursor.position / resolution
 	camera.rotation_degrees.x = look_direction.x - clampf(mouse_offset.y, -1.0, 1.0) * focus_pitch_range
 	camera.rotation_degrees.y = look_direction.y - clampf(mouse_offset.x, -1.0, 1.0) * focus_yaw_range
 	
@@ -81,13 +80,13 @@ func _process_move(delta: float):
 	
 func _focus_look_towards():	
 	var resolution : Vector2 = get_viewport().size / 2.0
-	var mouse_offset : Vector2 = cursor.position / resolution
+	var mouse_offset : Vector2 = Player.cursor.position / resolution
 	camera.rotation_degrees.x = look_direction.x - clampf(mouse_offset.y, -1.0, 1.0) * focus_pitch_range
 	camera.rotation_degrees.y = look_direction.y - clampf(mouse_offset.x, -1.0, 1.0) * focus_yaw_range
 	
 func _focus_ray_cast():
 	var resolution = get_viewport().size / 2.0
-	var mouse: Vector2 = cursor.position
+	var mouse: Vector2 = Player.cursor.position
 	var space_state = get_world_3d().direct_space_state
 	var origin = camera.project_ray_origin(mouse + resolution)
 	var target = origin + camera.project_ray_normal(mouse + resolution) * INTERACT_TEST_RANGE
@@ -171,8 +170,7 @@ func _input_move(event: InputEvent):
 			sprint_time = Time.get_ticks_msec() + SPRINT_BUFFER
 	
 func _input_focus(event: InputEvent):
-	if event is InputEventMouseMotion:
-		cursor.position += event.relative
+	pass
 
 func _input(event: InputEvent):
 	if Input.is_action_pressed("focus"):

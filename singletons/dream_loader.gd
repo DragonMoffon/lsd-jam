@@ -6,6 +6,8 @@ var current_dream: Node3D
 var current_scene: Node3D
 var navigating: bool = false
 
+var origin: Node3D
+
 signal scene_navigated
 signal dream_navigated
 
